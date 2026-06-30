@@ -1,0 +1,10 @@
+# A NORMAL (non-hook) managed resource. We perturb this to create drift and
+# trigger a self-heal sync — which (per the bug) is resource-scoped + hook-blind
+# and therefore CANNOT recreate the missing demo-sa hook.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: demo-config
+  namespace: hook13429
+data:
+  canary: "v1"
